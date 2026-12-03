@@ -162,20 +162,19 @@ export const experience = [
   { period: '2025', title: 'Editor and cameraman', detail: 'Rodja TV, Indonesian dakwah television channel' },
 ]
 
-export const testimonials = [
+export const realWork = [
   {
-    quote: 'He set up our studio network and recorded the first season with us. Everything just works, and the episodes look like they came from a bigger team.',
-    name: 'Rafi Pratama',
-    role: 'Host, Ruang Sinyal Podcast',
+    title: 'Ramadhan series, edited',
+    detail: 'Cut, subtitled and mixed by me in Premiere Pro. This is the edit I am most proud of so far.',
+    image: '/images/real-work-editing.jpg',
+    href: 'https://www.youtube.com/live/dCvxHAP6JVs?si=iIMtP7sdgw5xBKxw',
+    alt: 'Editing timeline for the Ramadhan episode, opened in Premiere Pro',
   },
   {
-    quote: 'The poster series he designed for our class event was the first thing people actually stopped to look at.',
-    name: 'Nadia Kusuma',
-    role: 'Event coordinator, school committee',
-  },
-  {
-    quote: 'My travel footage came back as a three-minute film I keep re-watching. Fast, patient, and honest about what to cut.',
-    name: 'Dewi Anggraini',
-    role: 'Client, personal documentary',
+    title: 'Podcast & cameraman',
+    detail: 'From my podcast project: two cameras, lighting and audio on set, then handed over as ready-to-cut footage.',
+    image: '/images/real-work-podcast.jpg',
+    href: 'https://www.youtube.com/live/Q45bjM5a7ik?si=dqW_XySv0XNRhw4F',
+    alt: 'Podcast studio set up with softbox lights and two cameras',
   },
 ]

@@ -3,7 +3,7 @@ import { ArrowUpRight, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 
-import { projects, services, site, testimonials } from '../../data/site'
+import { projects, realWork, services, site } from '../../data/site'
 import { Lines, Magnetic, Reveal } from '../components/motion'
 import { WorkCard } from '../components/WorkCard'
 import { cx } from '../lib/cx'
@@ -49,9 +49,9 @@ export function Home() {
         </div>
       </section>
 
-      {/* Testimonials */}
+      {/* Real work */}
       <section className="mx-auto max-w-[1400px] px-5 pt-32 sm:px-8 sm:pt-44">
-        <Testimonials />
+        <RealWork />
       </section>
     </>
   )
@@ -66,7 +66,7 @@ function Hero() {
         <div aria-hidden className="round pointer-events-none absolute -right-28 -top-32 size-[460px] rounded-full bg-[radial-gradient(closest-side,rgb(239_116_87/0.5),transparent)] blur-2xl" />
         <div aria-hidden className="round pointer-events-none absolute -bottom-40 left-1/4 size-[380px] rounded-full bg-[radial-gradient(closest-side,rgb(245_237_224/0.16),transparent)] blur-2xl" />
 
-        <div className="relative grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16">
+        <div className="relative grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16">
           <div>
             <motion.p
               initial={{ opacity: 0 }}
@@ -128,25 +128,19 @@ function Hero() {
             initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.5, ease }}
-            className="relative mx-auto w-full max-w-[360px] lg:mx-0 lg:ml-auto lg:max-w-[400px]"
+            className="relative mx-auto flex w-full max-w-[300px] flex-col items-center sm:max-w-[360px] lg:mx-0 lg:ml-auto lg:max-w-[420px]"
           >
-            <div className="round overflow-hidden rounded-t-[999px] rounded-b-[26px] border border-cream/15 bg-cream/10">
-              <img src="/images/portrait.jpg" alt={site.name} className="aspect-[4/5] w-full object-cover" />
+            <div className="round aspect-square w-full overflow-hidden rounded-full border border-cream/15 bg-cream/10">
+              <img src="/images/portrait.jpg" alt={site.name} className="size-full object-cover" />
             </div>
 
-            <div className="absolute -bottom-6 -left-3 w-[188px] rounded-[20px] bg-accent p-5 text-white shadow-[0_18px_34px_-18px_rgb(47_74_58/0.9)] sm:-left-6 sm:w-[206px]">
-              <p className="text-[10.5px] uppercase tracking-[0.16em] text-white/70">Say hello</p>
-              <a href={`mailto:${site.email}`} className="mt-2 flex items-center justify-between gap-2 text-[15px] font-medium">
-                Contact with me
-                <ArrowUpRight className="size-4 shrink-0" />
-              </a>
-            </div>
-
-            <div className="round absolute -right-2 top-3 grid size-20 -rotate-6 place-items-center rounded-full bg-cream text-center text-[10px] font-medium uppercase leading-[1.15] tracking-[0.08em] text-forest sm:size-24 sm:text-[11px]">
-              Open for
-              <br />
-              projects
-            </div>
+            <a
+              href={`mailto:${site.email}`}
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-[14px] font-medium text-white shadow-[0_18px_34px_-18px_rgb(47_74_58/0.9)] transition-transform hover:-translate-y-0.5"
+            >
+              Connect with me
+              <ArrowUpRight className="size-4 shrink-0" />
+            </a>
           </motion.div>
         </div>
       </div>
@@ -217,41 +211,60 @@ function Services() {
   )
 }
 
-function Testimonials() {
+function RealWork() {
   const [index, setIndex] = useState(0)
-  const t = testimonials[index]
+  const item = realWork[index]
   return (
-    <div className="rounded-[32px] bg-forest px-6 py-14 text-cream sm:px-14 sm:py-20">
-      <div className="mx-auto max-w-3xl">
-        <AnimatePresence mode="wait">
-          <motion.blockquote key={index} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.4, ease }}>
-            <p className="font-display text-balance text-[30px] leading-[1.1] sm:text-[44px]">“{t.quote}”</p>
-            <footer className="mt-8 text-[15px] text-cream/60">
-              <span className="text-cream">{t.name}</span>, {t.role}
-            </footer>
-          </motion.blockquote>
-        </AnimatePresence>
-        <div className="mt-10 flex items-center gap-2">
-          {testimonials.map((_, i) => (
-            <button
-              key={i}
-              type="button"
-              aria-label={`Testimonial ${i + 1}`}
-              onClick={() => setIndex(i)}
-              className={cx('h-1.5 rounded-[3px] transition-all duration-500', i === index ? 'w-10 bg-accent' : 'w-4 bg-cream/25 hover:bg-cream/45')}
-            />
-          ))}
-          <Magnetic className="ml-auto">
-            <button
-              type="button"
-              onClick={() => setIndex((index + 1) % testimonials.length)}
-              className="round grid size-12 place-items-center rounded-full border border-cream/20 transition-colors hover:bg-cream hover:text-forest"
-              aria-label="Next"
+    <div className="rounded-[32px] bg-forest px-6 py-10 text-cream sm:px-10 sm:py-12 lg:px-14 lg:py-14">
+      <AnimatePresence mode="wait">
+        <motion.article
+          key={item.title}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.4, ease }}
+          className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14"
+        >
+          <div className="overflow-hidden rounded-[24px] bg-cream/10">
+            <img src={item.image} alt={item.alt} className="aspect-[4/3] w-full object-cover" />
+          </div>
+          <div>
+            <p className="text-[11.5px] uppercase tracking-[0.18em] text-cream/50">Real work</p>
+            <h3 className="mt-4 font-display text-balance text-[32px] leading-[1.05] sm:text-[42px]">{item.title}</h3>
+            <p className="mt-4 max-w-md text-pretty text-[16px] leading-relaxed text-cream/70">{item.detail}</p>
+            <a
+              href={item.href}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="mt-8 inline-flex h-[52px] items-center gap-2 rounded-full bg-cream px-6 text-[15px] font-medium text-forest transition-colors hover:bg-white"
             >
-              <ArrowUpRight className="size-4 rotate-45" />
-            </button>
-          </Magnetic>
-        </div>
+              Explore my work
+              <ArrowUpRight className="size-4" />
+            </a>
+          </div>
+        </motion.article>
+      </AnimatePresence>
+
+      <div className="mt-10 flex items-center gap-2">
+        {realWork.map((work, i) => (
+          <button
+            key={work.title}
+            type="button"
+            aria-label={`Real work ${i + 1}`}
+            onClick={() => setIndex(i)}
+            className={cx('h-1.5 rounded-[3px] transition-all duration-500', i === index ? 'w-10 bg-accent' : 'w-4 bg-cream/25 hover:bg-cream/45')}
+          />
+        ))}
+        <Magnetic className="ml-auto">
+          <button
+            type="button"
+            onClick={() => setIndex((index + 1) % realWork.length)}
+            className="round grid size-12 place-items-center rounded-full border border-cream/20 transition-colors hover:bg-cream hover:text-forest"
+            aria-label="Next"
+          >
+            <ArrowUpRight className="size-4 rotate-45" />
+          </button>
+        </Magnetic>
       </div>
     </div>
   )
