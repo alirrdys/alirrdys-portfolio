@@ -26,8 +26,11 @@ bun run build      # dist/client (assets) + dist/portfolio/index.js (Worker)
 - `src/styles.css` holds the tokens: a paper canvas, ink text, one electric
   accent, Bricolage Grotesque for display type. Everything rounded is a
   squircle via `corner-shape`; true circles use `.round`.
-- `src/worker/index.ts` receives the contact form at `/api/contact`. Forward
-  it to your inbox with an email API (key in Sites → Secrets) or save it to D1.
+- `src/worker/index.ts` saves the contact form to the `messages` table in D1
+  at `/api/contact`. Read them at `/admin`, unlocked with the `ADMIN_PASSCODE`
+  secret (Sites → Secrets). Locally that value lives in `.dev.vars`. Sending
+  the form also opens the visitor's own mail app with the message already
+  filled in, addressed to `site.email`.
 
 Motion respects `prefers-reduced-motion`, and the preloader runs once per tab.
 

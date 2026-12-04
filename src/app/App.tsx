@@ -6,6 +6,7 @@ import { Footer } from './components/Footer'
 import { Nav } from './components/Nav'
 import { Preloader } from './components/Preloader'
 import { About } from './pages/About'
+import { Admin } from './pages/Admin'
 import { Home } from './pages/Home'
 import { Work } from './pages/Work'
 
@@ -55,6 +56,7 @@ function Pages() {
           <Route index element={<Home />} />
           <Route path="work/:slug" element={<Work />} />
           <Route path="about" element={<About />} />
+          <Route path="admin" element={<Admin />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </motion.main>

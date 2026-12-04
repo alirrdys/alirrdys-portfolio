@@ -8,5 +8,12 @@
     "not_found_handling": "single-page-application",
     "run_worker_first": true
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "site-e5b11b399da748a9a4480fbed0d3f20c",
+      "database_id": "1dae3593-06f7-486d-bab8-a0857b4c7910"
+    }
+  ]
 }

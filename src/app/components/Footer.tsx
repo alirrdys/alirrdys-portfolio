@@ -23,23 +23,27 @@ const socials = [
   },
 ]
 
+/* Hands the filled-in message to the visitor's own mail app, so pressing
+   send there delivers it straight to the inbox below. */
+function mailtoLink(form: { name: string; email: string; message: string }) {
+  const subject = encodeURIComponent(`Portfolio message from ${form.name}`)
+  const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`)
+  return `mailto:${site.email}?subject=${subject}&body=${body}`
+}
+
 export function Footer() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
-  const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
-  const [error, setError] = useState('')
+  const [state, setState] = useState<'idle' | 'sending' | 'done'>('idle')
 
-  async function submit(e: FormEvent) {
+  function submit(e: FormEvent) {
     e.preventDefault()
     setState('sending')
-    try {
-      const response = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(form) })
-      const body = await response.json() as { error?: string }
-      if (!response.ok) throw new Error(body.error ?? 'Could not submit. Try again.')
-      setState('done')
-    } catch (error) {
-      setState('error')
-      setError(error instanceof Error ? error.message : 'Could not submit. Try again.')
-    }
+    // Opening the mail app has to happen inside the click handler; a browser
+    // can block it if we wait for a network round trip first.
+    window.location.href = mailtoLink(form)
+    // A copy goes to D1 too, so a visitor without a mail app is not lost.
+    void fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(form) }).catch(() => undefined)
+    setState('done')
   }
 
   const field = 'h-14 w-full rounded-[16px] border border-cream/25 bg-cream/5 px-5 text-[15px] text-cream placeholder:text-cream/40 transition-colors focus:border-cream/70 focus:outline-none'
@@ -87,18 +91,28 @@ export function Footer() {
           <Reveal delay={0.15}>
             {state === 'done' ? (
               <div className="flex h-full min-h-[320px] flex-col justify-center rounded-[24px] border border-cream/20 p-8">
-                <p className="font-display text-[36px]">Thank you</p>
-                <p className="mt-2 text-[15px] text-cream/60">Demo complete. Your message was validated, but was not saved or sent.</p>
+                <p className="font-display text-[36px]">Almost there</p>
+                <p className="mt-2 text-[15px] text-cream/60">
+                  Your message is written and waiting in your email app — press send there and it lands in {site.email}.
+                </p>
+                <a href={mailtoLink(form)} className="mt-6 inline-flex h-12 w-fit items-center gap-2 rounded-full bg-cream px-6 text-[14px] font-medium text-forest transition-colors hover:bg-white">
+                  Open email app again
+                  <ArrowUpRight className="size-4" />
+                </a>
+                <p className="mt-4 text-[13px] text-cream/40">
+                  No email app opened? Write to {site.email} directly — a copy of your message is also saved here.
+                </p>
               </div>
             ) : (
               <form onSubmit={submit} className="flex flex-col gap-3">
-                <p className="text-[13px] text-cream/50">Demo form. Messages are not saved or sent.</p>
+                <p className="text-[13px] text-cream/50">Tell me what you are working on and how I can reach you.</p>
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <input required placeholder="Your name" className={field} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
-                  <input required type="email" placeholder="Email" className={field} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+                  <input required maxLength={80} placeholder="Your name" className={field} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+                  <input required type="email" maxLength={160} placeholder="Email" className={field} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
                 </div>
                 <textarea
                   required
+                  maxLength={2000}
                   placeholder="A few words about the project"
                   className={`${field} h-auto min-h-[140px] resize-none py-4`}
                   value={form.message}
@@ -107,7 +121,6 @@ export function Footer() {
                 <button type="submit" disabled={state === 'sending'} className="h-14 rounded-full bg-accent text-[15px] font-medium text-white transition-colors hover:bg-[#e2664a] disabled:opacity-50">
                   Send
                 </button>
-                {state === 'error' && <p className="text-[13px] text-accent">{error}</p>}
               </form>
             )}
           </Reveal>

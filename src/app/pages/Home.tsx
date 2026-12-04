@@ -152,7 +152,7 @@ function Hero() {
 function Numbers() {
   const skills = [
     ['Networking', 'MikroTik · Debian server · Routing'],
-    ['Video editing', 'Premiere Pro · After Effects · Sound'],
+    ['Video editing', 'Premiere Pro · CapCut · Sound'],
     ['Design', 'Websites · Posters · Graphic design'],
   ]
   return (

@@ -1,0 +1,3 @@
+# Copy to .dev.vars for local dev. In production the same name is set in
+# Sites → Secrets for the site's environment.
+ADMIN_PASSCODE=choose-a-passcode
